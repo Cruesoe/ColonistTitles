@@ -6,7 +6,6 @@ using Verse;
 
 namespace ColonistTitles;
 
-/// <summary>Draws title lines under each name on the colonist bar.</summary>
 [HarmonyPatch(typeof(ColonistBarColonistDrawer), nameof(ColonistBarColonistDrawer.DrawColonist))]
 public static class Patch_ColonistBarColonistDrawer_DrawColonist
 {

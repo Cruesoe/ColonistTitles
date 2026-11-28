@@ -15,13 +15,10 @@ public static class WorkTemplateCompat
 
     public static readonly bool Active = ModsConfig.IsActive("LazyFridayStudio.UIRethemed.Work");
 
-    // The label of the pawn's first work template; null when it has none.
     private static Func<Pawn, string?>? firstLabel;
 
-    // The label of a template object passed to UI Rethemed - Work's methods.
     private static Func<object, string?>? templateLabel;
 
-    /// <summary>Patches UI Rethemed - Work's template assignment, edit, removal and game load.</summary>
     public static void Patch(Harmony harmony)
     {
         if (!Active)
@@ -117,7 +114,6 @@ public static class WorkTemplateCompat
         }
     }
 
-    /// <summary>Gives every free colonist its work template as title.</summary>
     public static void SyncAll()
     {
         if (!On || Current.Game == null)

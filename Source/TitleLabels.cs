@@ -5,7 +5,6 @@ using Verse;
 
 namespace ColonistTitles;
 
-/// <summary>Builds and caches the label lines drawn under a pawn's name.</summary>
 public static class TitleLabels
 {
     // Rebuild at most this often (in frames) so changes while paused still show.

@@ -7,7 +7,7 @@ using Verse;
 
 namespace ColonistTitles;
 
-/// <summary>[LFS] UI Rethemed - Colonist Portrait draws its own colonist card; title lines go under its name instead of vanilla's.</summary>
+/// <summary>[LFS] UI Rethemed - Colonist Portrait draws its own colonist card; title lines go under its name.</summary>
 public static class ColonistPortraitCompat
 {
     private const float Gap = 2f;
@@ -26,7 +26,6 @@ public static class ColonistPortraitCompat
     private static float frameRoom;
     private static int roomFrame = -1;
 
-    /// <summary>Reads the themed bar's layout and patches the game's pawn label to find its name pill.</summary>
     public static void Patch(Harmony harmony)
     {
         if (!ModsConfig.IsActive("LazyFridayStudio.UIRethemed.ColonistPortrait"))
@@ -61,7 +60,6 @@ public static class ColonistPortraitCompat
         }
     }
 
-    /// <summary>True while the themed colonist bar replaces vanilla's.</summary>
     public static bool BarOn
     {
         get
@@ -92,13 +90,11 @@ public static class ColonistPortraitCompat
         return top + Gap;
     }
 
-    /// <summary>Space between two cards on the themed bar.</summary>
     public static float CardGap(float scale)
     {
         return columnGap!(scale);
     }
 
-    // The themed card skips the game's label drawing with a prefix; postfixes still run and get its name pill.
     /// <summary>Counts the room a card's lines need (repaint only); when the most needed in a frame differs from the layout's, the bar is rebuilt.</summary>
     public static void NoteLines(int count)
     {
@@ -120,13 +116,13 @@ public static class ColonistPortraitCompat
         }
     }
 
-    // Matches BarLayout.RowStep(float scale): each row, and the frame around it, gets room for the lines under its names.
+    // Postfix on BarLayout.RowStep(float scale): adds room under each row for its title lines.
     private static void RowStepPostfix(ref float __result)
     {
         __result += layoutRoom;
     }
 
-    // Matches GenMapUI.DrawPawnLabel(Pawn pawn, Rect bgRect, ...) in 1.6 and 1.7.
+    // Postfix on GenMapUI.DrawPawnLabel(Pawn, Rect, ...); still runs when the themed card skips the label, so it records the name pill.
     private static void DrawPawnLabelPostfix(Pawn pawn, Rect bgRect)
     {
         if (handingOnName != null && handingOnName())

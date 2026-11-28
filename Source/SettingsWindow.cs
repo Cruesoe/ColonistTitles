@@ -6,7 +6,6 @@ using Verse;
 
 namespace ColonistTitles;
 
-/// <summary>Mod settings page: display toggles and colors with a live preview.</summary>
 public static class SettingsWindow
 {
     private const float RowHeight = 30f;
@@ -90,7 +89,6 @@ public static class SettingsWindow
         y += RowHeight + 6f;
     }
 
-    // A label row with a slider under it; returns true when the value changed.
     private static bool Slider(float x, ref float y, float width, string label, ref float value, float min, float max, float roundTo)
     {
         Widgets.Label(new Rect(x, y, width, RowHeight), label);
@@ -106,7 +104,6 @@ public static class SettingsWindow
         return true;
     }
 
-    // Column headings over the line rows' Colonist bar and Map checkboxes.
     private static void LineHeadings(float x, ref float y, float width)
     {
         using (new TextBlock(TextAnchor.MiddleCenter))
@@ -120,7 +117,6 @@ public static class SettingsWindow
         y += RowHeight;
     }
 
-    // A line's label with its Colonist bar and Map checkboxes; returns true when either changed.
     private static bool LineRow(float x, ref float y, float width, string label, ref bool bar, ref bool map, bool disabled = false, string? tooltip = null)
     {
         Rect rect = new Rect(x, y, width, RowHeight);
@@ -200,7 +196,6 @@ public static class SettingsWindow
         }
     }
 
-    // Draws a sample colonist name with the lines the current settings would show; returns the bottom y.
     private static float Preview(Rect rect, ColonistTitlesSettings settings, bool workTemplates, bool royalty, bool ideology)
     {
         List<TitleLine> lines = new List<TitleLine>();
