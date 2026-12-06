@@ -5,7 +5,6 @@ using Verse;
 
 namespace ColonistTitles;
 
-/// <summary>Builds and caches the label lines drawn under a pawn's name.</summary>
 public static class TitleLabels
 {
     // Rebuild at most this often (in frames) so changes while paused still show.
@@ -68,12 +67,6 @@ public static class TitleLabels
         if (title != null)
         {
             AddLine(entry, title, settings.TitleColor, settings.BarTitle, settings.MapTitle);
-        }
-
-        string? template = WorkTemplateCompat.Label(pawn);
-        if (template != null)
-        {
-            AddLine(entry, template, settings.WorkTemplateColor, settings.BarWorkTemplate, settings.MapWorkTemplate);
         }
 
         string? royal = RoyalTitle(pawn);

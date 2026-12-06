@@ -6,7 +6,6 @@ using Verse;
 
 namespace ColonistTitles;
 
-/// <summary>Vanilla color picker (wheel, RGB/HSV/hex fields, palette) with a title-color palette.</summary>
 public class Dialog_TitleColorPicker : Dialog_ColorPickerBase
 {
     private static List<Color>? palette;

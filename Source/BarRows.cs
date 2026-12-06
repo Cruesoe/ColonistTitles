@@ -4,7 +4,7 @@ using Verse;
 
 namespace ColonistTitles;
 
-/// <summary>Finds the top of the next row on a colonist bar. Row tops are gathered once per frame.</summary>
+/// <summary>Finds the next row's top on a colonist bar; row tops are gathered once per frame.</summary>
 public static class BarRows
 {
     private static readonly List<float> rowTops = new List<float>();

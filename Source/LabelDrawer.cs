@@ -13,7 +13,6 @@ public static class LabelDrawer
     // Height of the vanilla name label this mod draws under.
     public static float NameHeight => Prefs.DisableTinyText ? GenMapUI.NameBGHeight_Small : GenMapUI.NameBGHeight_Tiny;
 
-    // Height of one line on screen at the current text size.
     public static float ScaledLineHeight => LineHeight * ColonistTitlesMod.Settings.TextScale;
 
     /// <summary>Draws up to maxLines lines centered on x, the first one's top at y.</summary>

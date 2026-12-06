@@ -5,7 +5,6 @@ using Verse;
 
 namespace ColonistTitles;
 
-/// <summary>Draws title lines under colonists' names on the map.</summary>
 [HarmonyPatch(typeof(PawnUIOverlay), nameof(PawnUIOverlay.DrawPawnGUIOverlay))]
 public static class Patch_PawnUIOverlay_DrawPawnGUIOverlay
 {
