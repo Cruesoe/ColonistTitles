@@ -14,7 +14,8 @@ public static class ColonistPortraitCompat
 
     private static Func<bool>? barOn;
     private static Func<bool>? handingOnName;
-    private static Func<float, float>? belowCard;
+    private static Func<float, float>? footRoom;
+    private static Func<float, float>? weaponsUnderRoom;
     private static Func<float, float>? columnGap;
 
     // Name pill bottom of the card being drawn, recorded when the themed card hands its name to the game's pawn label.
@@ -35,11 +36,12 @@ public static class ColonistPortraitCompat
 
         MethodInfo? on = AccessTools.PropertyGetter("UIRethemed.ColonistPortrait.PortraitPart:BarOn");
         MethodInfo? handing = AccessTools.PropertyGetter("UIRethemed.ColonistPortrait.PortraitCard:HandingOnName");
-        MethodInfo? room = AccessTools.Method("UIRethemed.ColonistPortrait.PortraitLayout:WeaponRoom", new[] { typeof(float) });
+        MethodInfo? foot = AccessTools.Method("UIRethemed.ColonistPortrait.PortraitLayout:FootRoom", new[] { typeof(float) });
+        MethodInfo? weapons = AccessTools.Method("UIRethemed.ColonistPortrait.PortraitLayout:WeaponsUnderRoom", new[] { typeof(float) });
         MethodInfo? gap = AccessTools.Method("UIRethemed.ColonistPortrait.BarLayout:Gap", new[] { typeof(float) });
         MethodInfo? rowStep = AccessTools.Method("UIRethemed.ColonistPortrait.BarLayout:RowStep", new[] { typeof(float) });
         MethodInfo? label = AccessTools.Method(typeof(GenMapUI), nameof(GenMapUI.DrawPawnLabel), new[] { typeof(Pawn), typeof(Rect), typeof(float), typeof(float), typeof(Dictionary<string, string>), typeof(GameFont), typeof(bool), typeof(bool) });
-        if (on?.ReturnType != typeof(bool) || handing?.ReturnType != typeof(bool) || room?.ReturnType != typeof(float) || gap?.ReturnType != typeof(float) || rowStep?.ReturnType != typeof(float) || label == null)
+        if (on?.ReturnType != typeof(bool) || handing?.ReturnType != typeof(bool) || foot?.ReturnType != typeof(float) || weapons?.ReturnType != typeof(float) || gap?.ReturnType != typeof(float) || rowStep?.ReturnType != typeof(float) || label == null)
         {
             Log.Warning("[Colonist Titles] UI Rethemed - Colonist Portrait found, but its colonist bar has changed. Titles may overlap its cards.");
             return;
@@ -48,7 +50,8 @@ public static class ColonistPortraitCompat
         try
         {
             handingOnName = AccessTools.MethodDelegate<Func<bool>>(handing);
-            belowCard = AccessTools.MethodDelegate<Func<float, float>>(room);
+            footRoom = AccessTools.MethodDelegate<Func<float, float>>(foot);
+            weaponsUnderRoom = AccessTools.MethodDelegate<Func<float, float>>(weapons);
             columnGap = AccessTools.MethodDelegate<Func<float, float>>(gap);
             harmony.Patch(label, postfix: new HarmonyMethod(typeof(ColonistPortraitCompat), nameof(DrawPawnLabelPostfix)));
             harmony.Patch(rowStep, postfix: new HarmonyMethod(typeof(ColonistPortraitCompat), nameof(RowStepPostfix)));
@@ -82,10 +85,10 @@ public static class ColonistPortraitCompat
         }
     }
 
-    /// <summary>Top of the first title line under a themed card: below its name, or below its squares and weapons when it shows no name.</summary>
+    /// <summary>Top of the first title line under a themed card: below its name, or below its squares when it shows no name, and below any weapons drawn under the name.</summary>
     public static float LinesTop(Rect card, Pawn colonist)
     {
-        float top = pillPawn == colonist ? pillBottom : card.yMax + belowCard!(card.height);
+        float top = (pillPawn == colonist ? pillBottom : card.yMax + footRoom!(card.height)) + weaponsUnderRoom!(card.height);
         pillPawn = null;
         return top + Gap;
     }
