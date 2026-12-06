@@ -48,7 +48,7 @@ public static class WorkTemplateCompat
             ParameterExpression first = Expression.Variable(template!, "first");
             firstLabel = Expression.Lambda<Func<Pawn, string?>>(
                 Expression.Block(new[] { first },
-                    Expression.Assign(first, Expression.Call(of, pawn)),
+                    Expression.Assign(first, Expression.Call(of!, pawn)),
                     Expression.Condition(Expression.Equal(first, Expression.Constant(null, template!)), Expression.Constant(null, typeof(string)), Expression.Property(first, labelCap))),
                 pawn).Compile();
 
