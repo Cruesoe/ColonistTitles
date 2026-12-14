@@ -38,7 +38,7 @@ public static class LabelDrawer
         bool scaled = scale != 1f;
         if (scaled)
         {
-            GUIUtility.ScaleAroundPivot(new Vector2(scale, scale), new Vector2(x, y));
+            ScaleAround(scale, new Vector2(x, y));
         }
 
         float scaledMaxWidth = maxWidth / scale;
@@ -67,5 +67,15 @@ public static class LabelDrawer
         GUI.color = oldColor;
         Text.Anchor = oldAnchor;
         Text.Font = oldFont;
+    }
+
+    // GUIUtility.ScaleAroundPivot applies the pivot after the UI scale, which moves it off when the UI scale isn't 100%.
+    private static void ScaleAround(float scale, Vector2 pivot)
+    {
+        Matrix4x4 matrix = GUI.matrix;
+        GUI.matrix = Matrix4x4.identity;
+        Vector2 groupOrigin = GUIUtility.GUIToScreenPoint(Vector2.zero);
+        Vector3 point = new Vector3(groupOrigin.x + pivot.x, groupOrigin.y + pivot.y, 0f);
+        GUI.matrix = matrix * Matrix4x4.TRS(point, Quaternion.identity, new Vector3(scale, scale, 1f)) * Matrix4x4.TRS(-point, Quaternion.identity, Vector3.one);
     }
 }
